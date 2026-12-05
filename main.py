@@ -30,6 +30,10 @@ def main() -> int:
             file=sys.stderr,
         )
         return 1
+    # A one-line roast has to stay one line: no line breaks hiding inside.
+    if "\n" in text or "\r" in text:
+        print("gate FAIL: entry spans more than one line", file=sys.stderr)
+        return 1
     # Gate: UTF-8 text, 1-180 characters, not only whitespace.
     text.encode("utf-8")
     os.makedirs("/output", exist_ok=True)
